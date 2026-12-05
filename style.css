@@ -1,0 +1,154 @@
+/* The Router's Alibi — case-file styling. No frameworks, no images. */
+
+:root {
+  --paper: #f4efe4;
+  --ink: #1c1a16;
+  --muted: #6b6355;
+  --accent: #b3261e;
+  --line: #d8d0bd;
+  --card: #fffdf6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+.casefile {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.stamp {
+  color: var(--accent);
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  border: 2px solid var(--accent);
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  transform: rotate(-1.5deg);
+}
+
+h1 {
+  font-size: 2.4rem;
+  line-height: 1.1;
+  margin: 1rem 0 0.25rem;
+}
+
+.sub {
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0;
+}
+
+.meta {
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 0.75rem 0;
+  margin: 1.5rem 0;
+}
+
+.meta dl { margin: 0; }
+.meta div {
+  display: flex;
+  gap: 1rem;
+  padding: 0.15rem 0;
+}
+.meta dt {
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  min-width: 5.5rem;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.meta dd { margin: 0; }
+
+.transcript p { margin: 0.9rem 0; }
+
+.who {
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+.who.detective { color: #1d4e89; }
+.who.router { color: var(--accent); }
+
+.verdict {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  padding: 1.25rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.verdict h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+blockquote {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.count { color: var(--muted); font-size: 0.95rem; }
+
+button {
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+}
+button:hover { background: var(--accent); }
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A small blinking "REC" dot, because every interrogation is recorded. */
+.stamp::after {
+  content: " \25CF REC";
+  font-size: 0.7rem;
+  animation: blink 1.4s steps(2, start) infinite;
+}
+@keyframes blink { to { visibility: hidden; } }
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.9rem; }
+  blockquote { font-size: 1.15rem; }
+  .meta div { flex-direction: column; gap: 0; }
+}
+
+.note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+footer {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+footer code {
+  font-family: "Courier New", monospace;
+  background: #e9e2cf;
+  padding: 0.1rem 0.3rem;
+}
